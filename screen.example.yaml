@@ -1,0 +1,31 @@
+# Copy to screen.yaml and edit. Relative paths resolve against this file.
+
+# The primary input: one directory per gene, each holding
+#   wild-type/<GENE>.pdb, p<VARIANT>/ranked_0.pdb, and <DRUG>.sdf
+project: ../boltz2-mutation-screening/data/consolidated_projects
+
+# Everything this run writes. Nothing is written into the four repositories.
+work: runs/consolidated
+
+# Optional: screen only these genes. Omit for all of them.
+# genes: [KRAS, BRAF]
+
+repos:
+  cobdock:   ../cobdock
+  mividia:   ../MIVIDIA-project
+  boltz2:    ../boltz2-mutation-screening
+  consensus: ../mividia-boltz2-consensus
+
+# Conda environment per stage group. null means "the current environment".
+# These cannot be merged: CoBDock pins an old AutoDock/MGLTools stack and
+# Boltz-2 pins a CUDA-matched torch.
+envs:
+  cobdock:   cobdock-env
+  mividia:   null
+  boltz2:    boltz2
+  consensus: null
+
+cobdock:
+  docking_program: plants
+  num_top_pockets: 3
+  num_poses: 10
