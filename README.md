@@ -67,7 +67,7 @@ cp screen.example.yaml screen.yaml   # then edit the four repo paths
 
 `screen.yaml` is the replacement for the absolute paths currently baked into
 the reference drivers — `run_my_cobdock.py` hardcodes
-`/hd/leo/models/consolidated_projects`, which is why a run cannot be
+`/hd/<user>/models/consolidated_projects`, which is why a run cannot be
 reproduced anywhere else.
 
 ## Running it

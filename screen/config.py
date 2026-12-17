@@ -1,7 +1,7 @@
 """Where the four repositories and their environments live.
 
 Nothing here is hardcoded to one machine. The reference drivers in these
-repositories carry absolute paths like ``/hd/leo/models/consolidated_projects``
+repositories carry absolute paths like ``/hd/<user>/models/consolidated_projects``
 baked into the source, which is why a run cannot be reproduced anywhere else;
 this file is the replacement for that.
 """
